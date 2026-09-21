@@ -54,6 +54,12 @@ dataset_release/
 
 采集 APK 和日志格式基于 Google 开源的 [GnssLogger](https://github.com/google/gps-measurement-tools) 项目。本数据集配套的是经过修改和修复的版本。感谢 Google 及 GnssLogger 开源项目的贡献。
 
+## 致谢
+
+如使用本数据集发表论文，请在论文致谢部分加入以下内容：
+
+> 感谢“武汉大学--百度地图北斗协同高精定位技术联合实验室”提供数据。
+
 ## English Version
 
 # Baidu GNSS/IMU Dataset
@@ -111,3 +117,9 @@ For each Wuhan batch, `log/README.md` provides the raw Android GNSS log inventor
 Use the phone or watch APKs under `wuhan_dataset_2026/tools/apk/` to collect Android GNSS logs, then use the platform-specific tools under `wuhan_dataset_2026/tools/log2data/` to process them. The converter can generate RINEX observations, IMU files, and other auxiliary outputs; see the tool READMEs for usage and output details.
 
 The collection APKs and log format are based on Google's open-source [GnssLogger](https://github.com/google/gps-measurement-tools) project. The accompanying version has been modified and fixed for this dataset. We acknowledge and thank Google and the GnssLogger open-source project.
+
+## Acknowledgements
+
+If this dataset is used in a publication, please include the following statement in the acknowledgements:
+
+> Thanks are given to "Wuhan University--Baidu Map Beidou Cooperative High-Precision Positioning Technology Joint Laboratory" for providing data.
