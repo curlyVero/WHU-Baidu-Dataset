@@ -13,3 +13,5 @@ The four RINEX 3.04 phone records share 14 gaps longer than 30 s. Redmi has one 
 | `Test3140.25O` | PD318 II | 4,002,275 |
 | `Xiaomi_23078RKD5C3140.25o` | Redmi K60 Ultra | 36,501,499 |
 | `vivo_V2133A3140.25o` | vivo X70 | 26,656,655 |
+
+![采集现场 / Collection setup](../collection.jpg)

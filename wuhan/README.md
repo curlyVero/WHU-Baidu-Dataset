@@ -1,11 +1,11 @@
-# Wuhan Dataset 2026
+# Wuhan Dataset
 
-武汉地区 2026 年采集的智能手机和智能手表 GNSS/IMU 数据，涵盖静态、操场步行、车载、温控箱和无线连接状态切换实验。数据按采集批次组织，每个批次包含 Android GNSS 原始日志。
+武汉地区 2025–2026 年采集的智能手机和智能手表 GNSS/IMU 数据，涵盖静态、操场步行、车载、手机重启、温控箱和无线连接状态切换实验。数据按采集批次组织，2025 年重启实验提供 RINEX 观测，2026 年各批次提供 Android 原始日志。
 
 ## 目录结构
 
 ```text
-wuhan_dataset_2026/
+wuhan/
 ├── 0720static/
 │   ├── log/
 │   └── collection.jpg
@@ -19,13 +19,17 @@ wuhan_dataset_2026/
 │   ├── log/
 │   └── collection.jpg
 ├── 0905static/
-│   └── log/
+│   ├── log/
+│   └── collection.jpg
 ├── 0907vehicle/
 │   ├── log/
 │   └── collection.jpg
 ├── 0915static/
 │   ├── log/
 │   └── collection.png
+├── 1110reboot/
+│   ├── rinex/
+│   └── collection.jpg
 └── tools/
     ├── apk/
     └── log2data/
@@ -35,14 +39,16 @@ wuhan_dataset_2026/
 
 ## 采集场景
 
+- [1110reboot](1110reboot/rinex/) 手机重启实验，含 4 部手机和 1 台测地接收机的 RINEX 观测。
 - `0720static`：多设备静态采集。
 - `0804walk`、`0813walk`：操场步行采集。
 - `0827vehicle`、`0907vehicle`：车载采集。
 - [0905static](0905static/log/) 温控箱静态实验，含 8 份原始日志和 2 份手表合并日志。
 - `0915static`：用于分析 Wi-Fi 和蓝牙连接对智能手机、智能手表 GNSS 观测的影响。设备包括三部智能手机（vivo、Redmi、Google）和两块智能手表（Xiaomi、Samsung）。实验按北京时间分为四个连续阶段：开始记录至约 20:36，Wi-Fi 和蓝牙均未连接；约 20:36 至 20:56，仅连接 Wi-Fi；约 20:56 至 21:10，同时连接 Wi-Fi 和蓝牙；约 21:10 至记录结束，断开 Wi-Fi、保留蓝牙连接。
 
-| 批次 | 日期 | 场景 | 日志文件数 |
+| 批次 | 日期 | 场景 | 数据文件数 |
 | --- | --- | --- | ---: |
+| `1110reboot` | 2025-11-10 | 手机重启 | 5 |
 | `0720static` | 2026-07-20 | 静态 | 4 |
 | `0804walk` | 2026-08-04 | 操场步行 | 3 |
 | `0813walk` | 2026-08-13 | 操场步行 | 4 |
@@ -60,6 +66,8 @@ wuhan_dataset_2026/
 | ![0813walk 采集现场](0813walk/collection.png) | ![0827vehicle 采集现场](0827vehicle/collection.jpg) |
 | `0907vehicle` | `0915static` |
 | ![0907vehicle 采集现场](0907vehicle/collection.jpg) | ![0915static 采集现场](0915static/collection.png) |
+| `0905static` | `1110reboot` |
+| ![0905static 采集现场](0905static/collection.jpg) | ![1110reboot 采集现场](1110reboot/collection.jpg) |
 
 ## 日志采集与转换
 
@@ -74,14 +82,14 @@ Linux 和 Windows 的运行方法、输入要求、输出命名规则及格式�
 
 ## English Version
 
-# Wuhan Dataset 2026
+# Wuhan Dataset
 
-GNSS/IMU data collected from smartphones and smartwatches in Wuhan in 2026. The dataset covers static, playground walking, vehicle-mounted, temperature chamber, and wireless-connectivity transition experiments. Data are organized by collection batch, with each batch containing raw Android GNSS logs.
+GNSS/IMU data collected from smartphones and smartwatches in Wuhan in 2025 and 2026. The dataset covers static, playground walking, vehicle-mounted, smartphone reboot, temperature chamber, and wireless-connectivity transition experiments. The 2025 reboot batch provides RINEX observations. The 2026 batches provide raw Android logs.
 
 ## Directory Structure
 
 ```text
-wuhan_dataset_2026/
+wuhan/
 ├── 0720static/
 │   ├── log/
 │   └── collection.jpg
@@ -95,13 +103,17 @@ wuhan_dataset_2026/
 │   ├── log/
 │   └── collection.jpg
 ├── 0905static/
-│   └── log/
+│   ├── log/
+│   └── collection.jpg
 ├── 0907vehicle/
 │   ├── log/
 │   └── collection.jpg
 ├── 0915static/
 │   ├── log/
 │   └── collection.png
+├── 1110reboot/
+│   ├── rinex/
+│   └── collection.jpg
 └── tools/
     ├── apk/
     └── log2data/
@@ -111,14 +123,16 @@ In the repository mirror, `log/README.md` lists the raw Android GNSS logs and th
 
 ## Collection Scenarios
 
+- [1110reboot](1110reboot/rinex/) includes RINEX observations from four phones and one geodetic receiver.
 - `0720static`: multi-device static collection.
 - `0804walk` and `0813walk`: walking collections on a playground.
 - `0827vehicle` and `0907vehicle`: vehicle-mounted collections.
 - [0905static](0905static/log/) contains eight original chamber logs and two merged watch logs.
 - `0915static`: a controlled experiment designed to analyze how Wi-Fi and Bluetooth connectivity affects GNSS observations from three smartphones (vivo, Redmi, and Google) and two smartwatches (Xiaomi and Samsung). The experiment has four consecutive stages in Beijing Time: from the start of logging to approximately 20:36, neither Wi-Fi nor Bluetooth was connected; from approximately 20:36 to 20:56, only Wi-Fi was connected; from approximately 20:56 to 21:10, both Wi-Fi and Bluetooth were connected; from approximately 21:10 to the end, Wi-Fi was disconnected while Bluetooth remained connected.
 
-| Batch | Date | Scenario | Log files |
+| Batch | Date | Scenario | Data files |
 | --- | --- | --- | ---: |
+| `1110reboot` | 2025-11-10 | Smartphone reboots | 5 |
 | `0720static` | 2026-07-20 | Static | 4 |
 | `0804walk` | 2026-08-04 | Playground walking | 3 |
 | `0813walk` | 2026-08-13 | Playground walking | 4 |
@@ -136,6 +150,8 @@ In the repository mirror, `log/README.md` lists the raw Android GNSS logs and th
 | ![0813walk collection scene](0813walk/collection.png) | ![0827vehicle collection scene](0827vehicle/collection.jpg) |
 | `0907vehicle` | `0915static` |
 | ![0907vehicle collection scene](0907vehicle/collection.jpg) | ![0915static collection scene](0915static/collection.png) |
+| `0905static` | `1110reboot` |
+| ![0905static collection scene](0905static/collection.jpg) | ![1110reboot collection scene](1110reboot/collection.jpg) |
 
 ## Log Collection and Conversion
 

@@ -30,3 +30,5 @@ The cycle ends at 240 min. Measure elapsed time from each device’s first valid
 | `gnss_log_2026_09_05_18_21_24_xiao2.txt` | Xiaomi Watch 2 Pro | 33,364,166 |
 | `gnss_log_2026_09_05_samsung_merged.txt` | Galaxy Watch7 | 383,804,285 |
 | `gnss_log_2026_09_05_xiaomi_merged.txt` | Xiaomi Watch 2 Pro | 486,928,008 |
+
+![采集现场 / Collection setup](../collection.jpg)

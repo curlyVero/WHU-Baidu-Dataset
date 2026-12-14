@@ -10,11 +10,11 @@
 
 ## 数据下载
 
-[v1.1.0](https://github.com/curlyVero/WHU-Baidu-Dataset/releases/tag/v1.1.0) 补充了[温控箱日志](wuhan_dataset_2026/0905static/log/)和[手机重启 RINEX 观测](wuhan_dataset_2025/1110reboot/rinex/)。原有批次保留在 [v1.0.0](https://github.com/curlyVero/WHU-Baidu-Dataset/releases/tag/v1.0.0)。请按版本分别下载和校验。
+[v1.1.0](https://github.com/curlyVero/WHU-Baidu-Dataset/releases/tag/v1.1.0) 补充了[温控箱日志](wuhan/0905static/log/)和[手机重启 RINEX 观测](wuhan/1110reboot/rinex/)。原有批次保留在 [v1.0.0](https://github.com/curlyVero/WHU-Baidu-Dataset/releases/tag/v1.0.0)。请按版本分别下载和校验。
 
 完整数据发布在本仓库的 [Releases](https://github.com/curlyVero/WHU-Baidu-Dataset/releases) 页面，并按采集日期或批次分别打包。点击所需的 `.tar.zst` 文件即可直接下载。`0720static` 数据量较大，按设备分别提供 Google、Redmi、vivo 和 watch 四个压缩包。
 
-仓库目录提供数据集的可浏览镜像。部分武汉批次目录包含采集照片，`log/README.md` 列出原始日志文件名、文件大小和对应下载链接。由于原始日志超过 GitHub 普通仓库的单文件大小限制，日志本体保存在 Release 附件中。
+仓库目录提供数据集的可浏览镜像。各武汉批次目录均包含采集照片，`log/README.md` 列出原始日志文件名、文件大小和对应下载链接。由于原始日志超过 GitHub 普通仓库的单文件大小限制，日志本体保存在 Release 附件中。
 
 ```bash
 tar --use-compress-program=unzstd -xf <archive>.tar.zst
@@ -25,21 +25,22 @@ Release 中的 `SHA256SUMS` 是本数据集发布时生成的文件完整性校�
 ## 目录结构
 
 ```text
-dataset_release/
+WHU-Baidu-Dataset/
 ├── city_dataset_2024/       # 2024 城市车辆手机 GNSS 数据
-├── wuhan_dataset_2025/1110reboot/rinex/
 ├── city_dataset_2026/       # 2026 城市车辆手机 GNSS/IMU 数据
-└── wuhan_dataset_2026/      # 2026 武汉多场景采集日志
+└── wuhan/                   # 2025–2026 武汉多场景采集日志
     ├── 0720static/
     ├── 0804walk/
     ├── 0813walk/
     ├── 0827vehicle/
     ├── 0905static/
     ├── 0907vehicle/
-    └── 0915static/
+    ├── 0915static/
+    ├── 1110reboot/
+    └── tools/
 ```
 
-## 武汉数据批次
+## [武汉数据批次与采集照片](wuhan/)
 
 | 批次 | 采集日期 | 年积日 | 场景 |
 | --- | --- | ---: | --- |
@@ -52,11 +53,11 @@ dataset_release/
 | `0907vehicle` | 2026-09-07 | 250 | 车载 |
 | `0915static` | 2026-09-15 | 258 | 静态无线连接实验 |
 
-2026 年武汉数据批次下的 `log/README.md` 提供 Android GNSS 原始日志清单和下载链接。采集 APK 和日志转换工具位于 `wuhan_dataset_2026/tools/`。文件名前缀通常为 `goo`（Google）、`viv`（vivo）、`xia`（Xiaomi）和 `sam`（Samsung）。
+2026 年武汉数据批次下的 `log/README.md` 提供 Android GNSS 原始日志清单和下载链接。采集 APK 和日志转换工具位于 `wuhan/tools/`。文件名前缀通常为 `goo`（Google）、`viv`（vivo）、`xia`（Xiaomi）和 `sam`（Samsung）。
 
 ## 日志采集与转换
 
-可以使用 `wuhan_dataset_2026/tools/apk/` 中的手机或手表 APK 采集 Android GNSS 日志，再使用 `wuhan_dataset_2026/tools/log2data/` 中的平台工具处理日志。转换器可生成 RINEX 观测、IMU 以及其他辅助输出；运行方法和输出格式见工具目录中的 README。
+可以使用 `wuhan/tools/apk/` 中的手机或手表 APK 采集 Android GNSS 日志，再使用 `wuhan/tools/log2data/` 中的平台工具处理日志。转换器可生成 RINEX 观测、IMU 以及其他辅助输出；运行方法和输出格式见工具目录中的 README。
 
 采集 APK 和日志格式基于 Google 开源的 [GnssLogger](https://github.com/google/gps-measurement-tools) 项目。本数据集配套的是经过修改和修复的版本。感谢 Google 及 GnssLogger 开源项目的贡献。
 
@@ -80,11 +81,11 @@ For questions about reference ground truth or use of the dataset, contact xpgong
 
 ## Data Download
 
-[v1.1.0](https://github.com/curlyVero/WHU-Baidu-Dataset/releases/tag/v1.1.0) adds [temperature chamber logs](wuhan_dataset_2026/0905static/log/) and [smartphone reboot RINEX observations](wuhan_dataset_2025/1110reboot/rinex/). Download the earlier batches from [v1.0.0](https://github.com/curlyVero/WHU-Baidu-Dataset/releases/tag/v1.0.0). Verify each release in a separate directory.
+[v1.1.0](https://github.com/curlyVero/WHU-Baidu-Dataset/releases/tag/v1.1.0) adds [temperature chamber logs](wuhan/0905static/log/) and [smartphone reboot RINEX observations](wuhan/1110reboot/rinex/). Download the earlier batches from [v1.0.0](https://github.com/curlyVero/WHU-Baidu-Dataset/releases/tag/v1.0.0). Verify each release in a separate directory.
 
 The complete data are available from this repository's [Releases](https://github.com/curlyVero/WHU-Baidu-Dataset/releases) page. Data are packaged separately by collection date or batch; click the required `.tar.zst` file to download it directly. Because `0720static` is relatively large, separate archives are provided for the Google, Redmi, vivo, and watch devices.
 
-The repository provides a browsable mirror of the dataset structure. Selected Wuhan batches include collection photographs, while `log/README.md` lists the raw log names, file sizes, and corresponding download links. The raw logs themselves are stored as Release assets because they exceed GitHub's regular per-file repository limit.
+The repository provides a browsable mirror of the dataset structure. Each Wuhan batch includes a collection photograph, while `log/README.md` lists the raw log names, file sizes, and corresponding download links. The raw logs themselves are stored as Release assets because they exceed GitHub's regular per-file repository limit.
 
 ```bash
 tar --use-compress-program=unzstd -xf <archive>.tar.zst
@@ -95,21 +96,22 @@ The `SHA256SUMS` file was generated for this dataset release and is file-integri
 ## Directory Structure
 
 ```text
-dataset_release/
+WHU-Baidu-Dataset/
 ├── city_dataset_2024/       # 2024 urban vehicle phone GNSS data
-├── wuhan_dataset_2025/1110reboot/rinex/
 ├── city_dataset_2026/       # 2026 urban vehicle phone GNSS/IMU data
-└── wuhan_dataset_2026/      # 2026 Wuhan multi-scenario collection logs
+└── wuhan/                   # 2025–2026 Wuhan multi-scenario collection logs
     ├── 0720static/
     ├── 0804walk/
     ├── 0813walk/
     ├── 0827vehicle/
     ├── 0905static/
     ├── 0907vehicle/
-    └── 0915static/
+    ├── 0915static/
+    ├── 1110reboot/
+    └── tools/
 ```
 
-## Wuhan Batches
+## [Wuhan Batches and Collection Photos](wuhan/)
 
 | Batch | Collection date | Day of year | Scenario |
 | --- | --- | ---: | --- |
@@ -122,11 +124,11 @@ dataset_release/
 | `0907vehicle` | 2026-09-07 | 250 | Vehicle-mounted |
 | `0915static` | 2026-09-15 | 258 | Static wireless-connectivity experiment |
 
-For each 2026 Wuhan batch, `log/README.md` provides the raw Android GNSS log inventory and download links. Collection APKs and log-conversion tools are provided under `wuhan_dataset_2026/tools/`. File-name prefixes are usually `goo` (Google), `viv` (vivo), `xia` (Xiaomi), and `sam` (Samsung).
+For each 2026 Wuhan batch, `log/README.md` provides the raw Android GNSS log inventory and download links. Collection APKs and log-conversion tools are provided under `wuhan/tools/`. File-name prefixes are usually `goo` (Google), `viv` (vivo), `xia` (Xiaomi), and `sam` (Samsung).
 
 ## Log Collection and Conversion
 
-Use the phone or watch APKs under `wuhan_dataset_2026/tools/apk/` to collect Android GNSS logs, then use the platform-specific tools under `wuhan_dataset_2026/tools/log2data/` to process them. The converter can generate RINEX observations, IMU files, and other auxiliary outputs; see the tool READMEs for usage and output details.
+Use the phone or watch APKs under `wuhan/tools/apk/` to collect Android GNSS logs, then use the platform-specific tools under `wuhan/tools/log2data/` to process them. The converter can generate RINEX observations, IMU files, and other auxiliary outputs; see the tool READMEs for usage and output details.
 
 The collection APKs and log format are based on Google's open-source [GnssLogger](https://github.com/google/gps-measurement-tools) project. The accompanying version has been modified and fixed for this dataset. We acknowledge and thank Google and the GnssLogger open-source project.
 
