@@ -1,6 +1,6 @@
 # Wuhan Dataset 2026
 
-武汉地区 2026 年采集的智能手机和智能手表 GNSS/IMU 数据，涵盖静态、操场步行、车载和无线连接状态切换实验。数据按采集批次组织，每个批次包含 Android GNSS 原始日志。
+武汉地区 2026 年采集的智能手机和智能手表 GNSS/IMU 数据，涵盖静态、操场步行、车载、温控箱和无线连接状态切换实验。数据按采集批次组织，每个批次包含 Android GNSS 原始日志。
 
 ## 目录结构
 
@@ -18,6 +18,8 @@ wuhan_dataset_2026/
 ├── 0827vehicle/
 │   ├── log/
 │   └── collection.jpg
+├── 0905static/
+│   └── log/
 ├── 0907vehicle/
 │   ├── log/
 │   └── collection.jpg
@@ -36,6 +38,7 @@ wuhan_dataset_2026/
 - `0720static`：多设备静态采集。
 - `0804walk`、`0813walk`：操场步行采集。
 - `0827vehicle`、`0907vehicle`：车载采集。
+- [0905static](0905static/log/) 温控箱静态实验，含 8 份原始日志和 2 份手表合并日志。
 - `0915static`：用于分析 Wi-Fi 和蓝牙连接对智能手机、智能手表 GNSS 观测的影响。设备包括三部智能手机（vivo、Redmi、Google）和两块智能手表（Xiaomi、Samsung）。实验按北京时间分为四个连续阶段：开始记录至约 20:36，Wi-Fi 和蓝牙均未连接；约 20:36 至 20:56，仅连接 Wi-Fi；约 20:56 至 21:10，同时连接 Wi-Fi 和蓝牙；约 21:10 至记录结束，断开 Wi-Fi、保留蓝牙连接。
 
 | 批次 | 日期 | 场景 | 日志文件数 |
@@ -44,6 +47,7 @@ wuhan_dataset_2026/
 | `0804walk` | 2026-08-04 | 操场步行 | 3 |
 | `0813walk` | 2026-08-13 | 操场步行 | 4 |
 | `0827vehicle` | 2026-08-27 | 车载 | 4 |
+| `0905static` | 2026-09-05 | 温控箱静态实验 | 10 |
 | `0907vehicle` | 2026-09-07 | 车载 | 5 |
 | `0915static` | 2026-09-15 | 静态无线连接实验 | 5 |
 
@@ -72,7 +76,7 @@ Linux 和 Windows 的运行方法、输入要求、输出命名规则及格式�
 
 # Wuhan Dataset 2026
 
-GNSS/IMU data collected from smartphones and smartwatches in Wuhan in 2026. The dataset covers static, playground walking, vehicle-mounted, and wireless-connectivity transition experiments. Data are organized by collection batch, with each batch containing raw Android GNSS logs.
+GNSS/IMU data collected from smartphones and smartwatches in Wuhan in 2026. The dataset covers static, playground walking, vehicle-mounted, temperature chamber, and wireless-connectivity transition experiments. Data are organized by collection batch, with each batch containing raw Android GNSS logs.
 
 ## Directory Structure
 
@@ -90,6 +94,8 @@ wuhan_dataset_2026/
 ├── 0827vehicle/
 │   ├── log/
 │   └── collection.jpg
+├── 0905static/
+│   └── log/
 ├── 0907vehicle/
 │   ├── log/
 │   └── collection.jpg
@@ -108,6 +114,7 @@ In the repository mirror, `log/README.md` lists the raw Android GNSS logs and th
 - `0720static`: multi-device static collection.
 - `0804walk` and `0813walk`: walking collections on a playground.
 - `0827vehicle` and `0907vehicle`: vehicle-mounted collections.
+- [0905static](0905static/log/) contains eight original chamber logs and two merged watch logs.
 - `0915static`: a controlled experiment designed to analyze how Wi-Fi and Bluetooth connectivity affects GNSS observations from three smartphones (vivo, Redmi, and Google) and two smartwatches (Xiaomi and Samsung). The experiment has four consecutive stages in Beijing Time: from the start of logging to approximately 20:36, neither Wi-Fi nor Bluetooth was connected; from approximately 20:36 to 20:56, only Wi-Fi was connected; from approximately 20:56 to 21:10, both Wi-Fi and Bluetooth were connected; from approximately 21:10 to the end, Wi-Fi was disconnected while Bluetooth remained connected.
 
 | Batch | Date | Scenario | Log files |
@@ -116,6 +123,7 @@ In the repository mirror, `log/README.md` lists the raw Android GNSS logs and th
 | `0804walk` | 2026-08-04 | Playground walking | 3 |
 | `0813walk` | 2026-08-13 | Playground walking | 4 |
 | `0827vehicle` | 2026-08-27 | Vehicle-mounted | 4 |
+| `0905static` | 2026-09-05 | Temperature chamber | 10 |
 | `0907vehicle` | 2026-09-07 | Vehicle-mounted | 5 |
 | `0915static` | 2026-09-15 | Static wireless-connectivity experiment | 5 |
 
