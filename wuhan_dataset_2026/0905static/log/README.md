@@ -1,6 +1,8 @@
 # 温控箱实验 · Temperature chamber
 
-[下载 / Download wuhan_dataset_2026_0905static.tar.zst](https://github.com/curlyVero/WHU-Baidu-Dataset/releases/download/v1.1.0/wuhan_dataset_2026_0905static.tar.zst)
+按设备下载 / Download by device
+
+[Pixel 8 Pro](https://github.com/curlyVero/WHU-Baidu-Dataset/releases/download/v1.1.0/wuhan_dataset_2026_0905static_google.tar.zst) · [vivo X70](https://github.com/curlyVero/WHU-Baidu-Dataset/releases/download/v1.1.0/wuhan_dataset_2026_0905static_vivo.tar.zst) · [Redmi K60 Ultra](https://github.com/curlyVero/WHU-Baidu-Dataset/releases/download/v1.1.0/wuhan_dataset_2026_0905static_redmi.tar.zst) · [Galaxy Watch7](https://github.com/curlyVero/WHU-Baidu-Dataset/releases/download/v1.1.0/wuhan_dataset_2026_0905static_samsung.tar.zst) · [Xiaomi Watch 2 Pro](https://github.com/curlyVero/WHU-Baidu-Dataset/releases/download/v1.1.0/wuhan_dataset_2026_0905static_xiaomi.tar.zst) · [OPPO Watch X3](https://github.com/curlyVero/WHU-Baidu-Dataset/releases/download/v1.1.0/wuhan_dataset_2026_0905static_oppo.tar.zst)
 
 2026-09-05。三部手机、三块手表共 8 份原始日志。Samsung 和 Xiaomi 手表各分两段，另附两份合并版。每台设备只选一种版本，按连续时段分析。请跳过 `sam1` 末尾残缺的 Gyro 行及合并版对应行。Android 校准数据使用 `Accel`、`Gyro`。
 
